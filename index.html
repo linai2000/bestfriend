@@ -356,6 +356,24 @@
     }
   }
 
+
+  /* Tiny start-time mark in the poster corner */
+  .start-time-mark {
+    position: absolute;
+    right: 2.2%;
+    bottom: 1.35%;
+    z-index: 8;
+    color: rgba(255, 255, 255, .72);
+    font-size: clamp(5px, 1.15vw, 7px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: .35px;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(70, 45, 60, .20);
+  }
+
 </style>
 </head>
 <body>
@@ -396,11 +414,22 @@
     <span class="petal" style="left:16%;animation-duration:24s;animation-delay:-19s;--size:8px;--drift:21px;--rot:650deg"></span>
     <span class="petal" style="left:55%;animation-duration:25s;animation-delay:-21s;--size:8px;--drift:-20px;--rot:670deg"></span>
     <span class="petal" style="left:88%;animation-duration:26s;animation-delay:-23s;--size:8px;--drift:18px;--rot:690deg"></span>
+
+    <div class="start-time-mark" id="start-time-mark" aria-label="计时起始时间"></div>
+
   </div>
 
 <script>
-const START = new Date("2026-08-17T17:00:00+08:00").getTime();
+const START_ISO = "2026-08-17T17:00:00+08:00";
+const START = new Date(START_ISO).getTime();
 const pad2 = n => String(n).padStart(2, "0");
+
+// Keep the tiny corner label synchronized with START_ISO.
+const startTimeMark = document.getElementById("start-time-mark");
+if (startTimeMark) {
+  const m = START_ISO.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (m) startTimeMark.textContent = `${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}`;
+}
 
 function updateTimer() {
   let diff = Date.now() - START;
